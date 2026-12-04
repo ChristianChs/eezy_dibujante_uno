@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EEZYbotARM MK3 dibujante</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <h1>EEZYbotARM MK3 <span>dibujante</span></h1>
+      <span id="estado" class="pastilla apagado">Desconectado</span>
+      <span id="avisoG92" class="pastilla aviso" hidden>Falta G92</span>
+      <span id="avisoSim" class="pastilla sim" hidden>Simulación</span>
+      <span id="ocupado" class="pastilla ocupado" hidden>Moviendo…</span>
+    </div>
+    <div class="acciones">
+      <button id="btnConectar" class="boton">Conectar</button>
+      <button id="btnParar" class="parar" title="Envía ! al instante (tecla Esc)">PARAR</button>
+    </div>
+  </header>
+
+  <div id="sinSerie" class="aviso-grande" hidden>
+    Este navegador no puede hablar con el Arduino. Abre la página en <b>Chrome</b> desde
+    <code>http://localhost:8000</code> (ver <code>abrir.bat</code>).
+  </div>
+
+  <main class="rejilla">
+    <section class="col">
+      <article class="tarjeta" id="tarjetaPrep">
+        <h2>1. Preparar</h2>
+        <ol class="pasos">
+          <li>Coloca el brazo a mano en la postura de referencia: base al centro, brazo vertical, antebrazo horizontal.</li>
+          <li>Pulsa <b>Fijar referencia</b>. Sin esto el Arduino no mueve los motores.</li>
+        </ol>
+        <div class="fila">
+          <button class="boton primario" data-cmd="G92" id="btnG92">Fijar referencia (G92)</button>
+          <button class="boton" data-cmd="M114">Leer posición (M114)</button>
+        </div>
+        <div class="fila">
+          <button class="boton" data-cmd="M17">Bobinas ON (M17)</button>
+          <button class="boton" data-cmd="M18" title="El brazo puede caer: luego hay que repetir G92">Bobinas OFF (M18)</button>
+          <label class="interruptor"><input type="checkbox" id="chkSim"> Simulación (M111)</label>
+        </div>
+        <p class="nota">Al conectar, el Arduino se reinicia: vuelve a fijar la referencia cada vez.</p>
+      </article>
+
+      <article class="tarjeta">
+        <h2>2. Mover motores</h2>
+        <div class="fila">
+          <span class="etiqueta">Paso</span>
+          <div class="segmentos" id="paso">
+            <button data-v="1">1°</button><button data-v="5" class="activo">5°</button><button data-v="10">10°</button>
+          </div>
+          <label class="campo">Velocidad <input type="number" id="velJog" value="15" min="1" max="60" step="1"> °/s</label>
+        </div>
+        <table class="motores">
+          <tbody>
+            <tr data-eje="0"><th>Base <small>J0</small></th><td><button class="boton menos">−</button></td><td class="valor" id="vQ1">—</td><td><button class="boton mas">+</button></td></tr>
+            <tr data-eje="1"><th>Hombro <small>J1</small></th><td><button class="boton menos">−</button></td><td class="valor" id="vA">—</td><td><button class="boton mas">+</button></td></tr>
+            <tr data-eje="2"><th>Codo <small>J2</small></th><td><button class="boton menos">−</button></td><td class="valor" id="vF">—</td><td><button class="boton mas">+</button></td></tr>
+          </tbody>
+        </table>
+        <p class="nota">Ángulos según el Arduino (no hay sensores). Hombro y codo: ángulo respecto a la horizontal.</p>
+      </article>
+
+      <article class="tarjeta">
+        <h2>3. Pinza</h2>
+        <div class="fila">
+          <button class="boton" data-cmd="M3">Cerrar (M3)</button>
+          <button class="boton" data-cmd="M5">Abrir (M5)</button>
+        </div>
+        <div class="fila">
+          <label class="campo ancho">Pulso <input type="range" id="pinzaUs" min="500" max="2500" step="10" value="1000"></label>
+          <output id="pinzaUsVal">1000 µs</output>
+          <button class="boton" id="btnPinza">Aplicar</button>
+        </div>
+        <p class="nota">config.h: cerrada 1000 µs, abierta 1800 µs. Busca el valor que sujeta el lápiz sin que el servo zumbe.</p>
+      </article>
+
+      <article class="tarjeta">
+        <h2>4. Velocidad</h2>
+        <div class="fila">
+          <label class="campo ancho">Tope de pasos/s <input type="range" id="tope" min="100" max="1000" step="50" value="500"></label>
+          <output id="topeVal">500</output>
+          <button class="boton" id="btnTope">Aplicar (M203)</button>
+        </div>
+        <div class="fila">
+          <label class="interruptor"><input type="checkbox" id="chkRampa" checked> Arranque y frenado gradual (M204)</label>
+        </div>
+        <p class="nota">Sube el tope de a poco. Si el motor zumba o se salta pasos, baja el valor.</p>
+      </article>
+    </section>
+
+    <section class="col">
+      <article class="tarjeta">
+        <h2>Posición</h2>
+        <div class="posicion">
+          <div><span>X</span><b id="pX">—</b><small>mm</small></div>
+          <div><span>Y</span><b id="pY">—</b><small>mm</small></div>
+          <div><span>Z</span><b id="pZ">—</b><small>mm sobre el papel</small></div>
+        </div>
+      </article>
+
+      <article class="tarjeta consola-tarjeta">
+        <div class="titulo-consola">
+          <h2>Consola</h2>
+          <label class="interruptor"><input type="checkbox" id="chkOcultarPos" checked> Ocultar líneas @</label>
+          <button class="boton chico" id="btnLimpiar">Limpiar</button>
+        </div>
+        <div id="consola" class="consola" aria-live="polite"></div>
+        <form id="formCmd" class="fila">
+          <input id="cmd" class="cmd" autocomplete="off" spellcheck="false" placeholder="Comando, p. ej. J2 A10  (? = ayuda, ↑↓ historial)">
+          <button class="boton primario">Enviar</button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

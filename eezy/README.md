@@ -13,6 +13,7 @@ firmware/eezy_dibujante/     EL FIRMWARE: abrir eezy_dibujante.ino en el Arduino
   dibujo.*  fuente.h         trazos, texto (TXT), DEMO, TEST
   comandos.*                 intérprete de comandos por serie
 firmware/eezy_test_uno/      sketch de autoprueba de la cinemática (opcional)
+web/                         interfaz web (Chrome): doble clic en web/abrir.bat
 herramientas/enviar.py       envía comandos/dibujos desde la PC y simula ("papel virtual")
 herramientas/fuente.py       fuente de letras (gen_fuente.py regenera fuente.h)
 test/verificar_firmware.py   prueba el firmware completo en PC con pasos reales
@@ -39,9 +40,9 @@ test/validar_kin.py          compara la cinemática C++ con eezy_kin.py
 
 ## Uso
 
-1. Con el Uno apagado, coloca el brazo **a mano en la postura de referencia**: base al centro, brazo vertical y antebrazo horizontal (`REF_*` en `config.h`).
-2. Enciende el Uno o presiona reset. El firmware asume que el brazo está en esa postura y energiza los motores. Si moviste el brazo con las bobinas apagadas, vuelve a colocarlo y envía `G92`.
-3. Mete el lápiz en la pinza y envía `M3` para cerrarla. Con `M5` se abre.
+1. Coloca el brazo **a mano en la postura de referencia**: base al centro, brazo vertical y antebrazo horizontal (`REF_*` en `config.h`).
+2. Envía `G92`. **Sin `G92` el firmware no mueve los motores**: al encender, al presionar reset o al abrir el puerto (que reinicia el Uno) no sabe dónde está el brazo. Después de `M18` también hay que repetirlo. La simulación (`M111 S1`) funciona sin `G92`.
+3. Mete el lápiz en la pinza y envía `M3` para cerrarla. Con `M5` se abre. Al encender, el firmware no toca la pinza.
 4. Simula primero: `M111 S1` y luego `TEST`. Los motores no se mueven y el firmware imprime las posiciones `P x y z`.
 5. Dibuja de verdad: `M111 S0` y después `TEST`, `DEMO` o `TXT HOLA MUNDO`.
 6. Para abortar un dibujo, envía `!` (o Ctrl+C en `enviar.py`). El lápiz sube.
@@ -51,24 +52,33 @@ test/validar_kin.py          compara la cinemática C++ con eezy_kin.py
 | `G0 X Y Z [F]` / `G1 X Y Z [F]` | Mueve la punta en línea recta: G0 a velocidad de viaje, G1 a velocidad de dibujo. Coordenadas en mm, Z desde el papel, F en mm/min. |
 | `G4 P<ms>` | Pausa. |
 | `G28` | Sube el lápiz y va al HOME de trabajo (150, 0, 12). |
-| `G92` | Declara que el brazo está en la postura de referencia. |
+| `G92` | Declara que el brazo está en la postura de referencia. Obligatorio antes de mover. |
+| `J0` / `J1` / `J2 A<grados> [F<grados/s>]` | Mueve solo la base, el hombro o el codo. |
 | `M3 [S<us>]` / `M5` | Cierra / abre la pinza. |
-| `M17` / `M18` | Energiza / suelta las bobinas. Al soltarlas, el brazo puede caer. |
-| `M114` | Muestra posición, ángulos y pasos. |
-| `M111 S1` / `M111 S0` | Activa / desactiva la simulación. |
+| `M17` / `M18` | Energiza / suelta las bobinas. Al soltarlas, el brazo puede caer y hay que repetir `G92`. |
+| `M114` | Muestra posición, ángulos, pasos, modo y si falta `G92`. |
+| `M111 S1` / `M111 S0` | Activa / desactiva la simulación. Al desactivarla se recupera la posición real de antes. |
+| `M203 S<100-1000>` | Tope de medios pasos por segundo de cada motor. |
+| `M204 S1` / `M204 S0` | Arranque y frenado gradual sí / no. |
+| `M154 S1` / `M154 S0` | Líneas `@ q1 a f` (grados) cada 100 ms durante el movimiento y al terminar cada comando. Lo usa la web. |
+| `!` | Aborta el comando en curso (responde `error: abortado`). Sin nada en curso no responde. |
 | `TXT <texto>` | Escribe el texto centrado, con letras de 12 mm, reduciéndolas si no cabe en 90 mm. Admite A–Z, 0–9 y `- + . : ! ? /`. |
 | `DEMO` | Dibuja HOLA, el círculo y la onda, igual que `trazos.demo()` de Webots. |
 | `TEST` | Dibuja un cuadrado de 40 mm, un círculo de 30 mm de diámetro y una cruz. Sirve para medir. |
 
 Cada comando responde `ok` o `error: ...`.
-- Antes de mover, el firmware revisa **todo** el recorrido contra el alcance y los límites articulares.
+- Antes de mover, el firmware revisa **todo** el recorrido contra el alcance, los límites articulares y la altura: la punta nunca baja de `Z0` (el papel), tampoco con `J0`–`J2`.
 - `TXT`, `DEMO` y `TEST` se validan completos antes de empezar, así que nunca queda un dibujo a medias por un punto inalcanzable.
+
+## Interfaz web (Chrome)
+
+Doble clic en `web/abrir.bat`: arranca `python -m http.server` y abre `http://localhost:8000` en Chrome. Pulsa **Conectar** y elige el puerto del Arduino (cierra antes el Monitor Serie del IDE: el puerto solo admite un programa). Tiene consola, botón PARAR (también la tecla Esc), botones para cada motor, pinza y velocidad. No funciona en Firefox ni abriendo `index.html` con doble clic.
 
 ## Desde la PC
 
 ```
 pip install pyserial matplotlib
-python herramientas/enviar.py COM3 "TXT HOLA"
+python herramientas/enviar.py COM3 "TXT HOLA"          # pregunta si el brazo está en referencia y envía G92 (-y: sin preguntar)
 python herramientas/enviar.py COM3 --sim DEMO          # simula y guarda papel_virtual.png
 python herramientas/enviar.py COM3 --trazos-py         # dibuja trazos.demo() de Webots como G-code
 python herramientas/enviar.py COM3 --archivo dibujo.gcode

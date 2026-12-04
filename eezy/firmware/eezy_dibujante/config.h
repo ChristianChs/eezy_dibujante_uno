@@ -15,9 +15,10 @@ const long    BAUDIOS   = 115200;
 
 // ======================= Motores 28BYJ-48 =======================
 const float PASOS_VUELTA = 4076.0f;    // medio paso por vuelta del eje de salida (~4075.77)
-const float RELACION[3]  = {1.0f, 1.0f, 1.0f};  // [CALIBRAR] reduccion extra motor->articulacion (1 = directo)
+const float RELACION[3]  = {2.0, 2.4, 2.4};  // [CALIBRAR] reduccion extra motor->articulacion (1 = directo)
 const int8_t SENTIDO[3]  = {1, 1, 1};  // [CALIBRAR] -1 si el eje gira al reves
-const float MAX_PASOS_SEG = 1000.0f;    // medio pasos/s por motor (~12 RPM). Subir con cuidado: pierde pasos
+const float MAX_PASOS_SEG = 500.0f;    // tope al encender, medio pasos/s por motor (~7.4 RPM). M203 S<n> lo cambia para probar
+const float JUEGO_PASOS_SEG = 200.0f;  // velocidad de los pasos que compensan la holgura
 const int   JUEGO_PASOS[3] = {0, 0, 0};// [CALIBRAR] compensacion de holgura (medio pasos al invertir sentido)
 
 // El motor del codo en el MK3 esta en la base y mueve el antebrazo por una biela:
@@ -44,6 +45,9 @@ const float Z_ARRIBA = 12.0f;          // lapiz levantado
 const float V_DIBUJO = 10.0f;
 const float V_VIAJE  = 30.0f;
 const float V_BAJAR  = 8.0f;
+const float V_ARRANQUE = 10.0f;        // velocidad a la que puede arrancar/frenar de golpe
+const float ACELERACION = 100.0f;      // mm/s2 (M204 S0 desactiva la rampa, S1 la activa)
+const float V_JOG = 15.0f, V_JOG_ARRANQUE = 8.0f, ACEL_JOG = 60.0f;  // J0/J1/J2: grados/s y grados/s2
 const float SEG_MM   = 1.0f;           // longitud de cada tramo interpolado
 const float HOME_X = 150.0f, HOME_Y = 0.0f;   // HOME de trabajo (a Z_ARRIBA)
 const float PAPEL_X = 150.0f, PAPEL_Y = 0.0f; // centro del papel
