@@ -28,8 +28,8 @@
 
   <main class="rejilla">
     <section class="col">
-      <article class="tarjeta" id="tarjetaPrep">
-        <h2>1. Preparar</h2>
+      <details class="tarjeta" open>
+        <summary><h2>1. Preparar</h2></summary>
         <ol class="pasos">
           <li>Coloca el brazo a mano en la postura de referencia: base al centro, brazo vertical, antebrazo horizontal.</li>
           <li>Pulsa <b>Fijar referencia</b>. Sin esto el Arduino no mueve los motores.</li>
@@ -43,11 +43,61 @@
           <button class="boton" data-cmd="M18" title="El brazo puede caer: luego hay que repetir G92">Bobinas OFF (M18)</button>
           <label class="interruptor"><input type="checkbox" id="chkSim"> Simulación (M111)</label>
         </div>
-        <p class="nota">Al conectar, el Arduino se reinicia: vuelve a fijar la referencia cada vez.</p>
-      </article>
+        <p class="nota">Al conectar, el Arduino se reinicia: vuelve a fijar la referencia cada vez.
+          En simulación no se mueven los motores y el trazo sale en violeta.</p>
+      </details>
 
-      <article class="tarjeta">
-        <h2>2. Mover motores</h2>
+      <details class="tarjeta" open>
+        <summary><h2>2. Dibujar</h2></summary>
+        <div class="segmentos" id="tipoDibujo" role="tablist">
+          <button data-tipo="TEST" class="activo">TEST</button><button data-tipo="DEMO">DEMO</button><button data-tipo="TXT">Texto</button><button data-tipo="ARCHIVO">Archivo G-code</button>
+        </div>
+        <div class="fila" id="filaTexto" hidden>
+          <input id="txtTexto" class="cmd" maxlength="60" value="HOLA" spellcheck="false" placeholder="Texto a escribir">
+        </div>
+        <div class="fila" id="filaArchivo" hidden>
+          <input type="file" id="archivo" accept=".gcode,.nc,.gc,.ngc,.txt">
+        </div>
+        <p id="infoDibujo" class="info-dibujo"></p>
+        <ul id="erroresGcode" class="errores" hidden></ul>
+        <div class="fila">
+          <button class="boton primario" id="btnDibujar">Dibujar</button>
+          <button class="boton" id="btnPausa" hidden>Pausar</button>
+          <button class="boton" id="btnGuardar" title="Descarga el dibujo como G-code (para enviar.py o para editar)">Guardar .gcode</button>
+        </div>
+        <div class="progreso" id="progreso" hidden>
+          <div class="progreso-barra"><div id="progresoRelleno"></div></div>
+          <span id="progresoTexto"></span>
+        </div>
+        <p class="nota">Antes de dibujar se comprueba todo el recorrido. Al terminar, el brazo va a HOME (150, 0).</p>
+      </details>
+
+      <details class="tarjeta" open>
+        <summary><h2>3. Mover la punta</h2></summary>
+        <div class="fila">
+          <span class="etiqueta">Paso</span>
+          <div class="segmentos" id="pasoMm">
+            <button data-v="1">1 mm</button><button data-v="5" class="activo">5 mm</button><button data-v="10">10 mm</button>
+          </div>
+        </div>
+        <div class="cruceta">
+          <button class="boton" data-eje="X" data-signo="1" style="grid-area: arriba" title="Alejar del robot">X+</button>
+          <button class="boton" data-eje="Y" data-signo="1" style="grid-area: izq">Y+</button>
+          <button class="boton" data-eje="Y" data-signo="-1" style="grid-area: der">Y−</button>
+          <button class="boton" data-eje="X" data-signo="-1" style="grid-area: abajo" title="Acercar al robot">X−</button>
+          <button class="boton" data-eje="Z" data-signo="1" style="grid-area: zmas">Z+</button>
+          <button class="boton" data-eje="Z" data-signo="-1" style="grid-area: zmenos">Z−</button>
+        </div>
+        <div class="fila">
+          <button class="boton" id="btnSubir">Subir lápiz</button>
+          <button class="boton" id="btnBajar">Bajar lápiz</button>
+          <button class="boton" data-cmd="G28">HOME (G28)</button>
+        </div>
+        <p class="nota">También puedes activar «Clic para mover» en la vista y hacer clic en el papel (va con el lápiz arriba).</p>
+      </details>
+
+      <details class="tarjeta">
+        <summary><h2>4. Mover motores</h2></summary>
         <div class="fila">
           <span class="etiqueta">Paso</span>
           <div class="segmentos" id="paso">
@@ -63,10 +113,10 @@
           </tbody>
         </table>
         <p class="nota">Ángulos según el Arduino (no hay sensores). Hombro y codo: ángulo respecto a la horizontal.</p>
-      </article>
+      </details>
 
-      <article class="tarjeta">
-        <h2>3. Pinza</h2>
+      <details class="tarjeta">
+        <summary><h2>5. Pinza</h2></summary>
         <div class="fila">
           <button class="boton" data-cmd="M3">Cerrar (M3)</button>
           <button class="boton" data-cmd="M5">Abrir (M5)</button>
@@ -77,10 +127,10 @@
           <button class="boton" id="btnPinza">Aplicar</button>
         </div>
         <p class="nota">config.h: cerrada 1000 µs, abierta 1800 µs. Busca el valor que sujeta el lápiz sin que el servo zumbe.</p>
-      </article>
+      </details>
 
-      <article class="tarjeta">
-        <h2>4. Velocidad</h2>
+      <details class="tarjeta">
+        <summary><h2>6. Velocidad</h2></summary>
         <div class="fila">
           <label class="campo ancho">Tope de pasos/s <input type="range" id="tope" min="100" max="1000" step="50" value="500"></label>
           <output id="topeVal">500</output>
@@ -90,23 +140,45 @@
           <label class="interruptor"><input type="checkbox" id="chkRampa" checked> Arranque y frenado gradual (M204)</label>
         </div>
         <p class="nota">Sube el tope de a poco. Si el motor zumba o se salta pasos, baja el valor.</p>
-      </article>
+      </details>
     </section>
 
     <section class="col">
       <article class="tarjeta">
-        <h2>Posición</h2>
+        <div class="titulo-vista">
+          <h2>Papel</h2>
+          <label class="campo">Hoja
+            <select id="selPapel">
+              <option value="148x105">A6 apaisada</option>
+              <option value="210x148" selected>A5 apaisada</option>
+              <option value="297x210">A4 apaisada</option>
+            </select>
+          </label>
+          <label class="interruptor"><input type="checkbox" id="chkClic"> Clic para mover</label>
+          <button class="boton chico" id="btnBorrarTrazo">Borrar trazo</button>
+        </div>
+        <div class="vista-caja">
+          <canvas id="vista"></canvas>
+          <span id="lectura" class="lectura"></span>
+        </div>
         <div class="posicion">
           <div><span>X</span><b id="pX">—</b><small>mm</small></div>
           <div><span>Y</span><b id="pY">—</b><small>mm</small></div>
           <div><span>Z</span><b id="pZ">—</b><small>mm sobre el papel</small></div>
         </div>
+        <p class="nota leyenda">
+          <i class="m zona"></i>alcanzable con el lápiz abajo
+          <i class="m previa"></i>vista previa
+          <i class="m real"></i>dibujado
+          <i class="m sim"></i>simulado
+          <span class="ayuda-vista">Rueda: zoom · arrastrar: mover · doble clic: ver el papel</span>
+        </p>
       </article>
 
       <article class="tarjeta consola-tarjeta">
         <div class="titulo-consola">
           <h2>Consola</h2>
-          <label class="interruptor"><input type="checkbox" id="chkOcultarPos" checked> Ocultar líneas @</label>
+          <label class="interruptor"><input type="checkbox" id="chkOcultarPos" checked> Ocultar líneas @ y P</label>
           <button class="boton chico" id="btnLimpiar">Limpiar</button>
         </div>
         <div id="consola" class="consola" aria-live="polite"></div>

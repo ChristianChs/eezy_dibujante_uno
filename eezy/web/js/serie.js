@@ -168,6 +168,7 @@ export class Robot extends EventTarget {
   // PARAR: "!" sale al instante, sin esperar a la cola. Se vacia lo que estaba esperando turno;
   // el comando en curso termina solo con "error: abortado".
   async parar() {
+    this._emitir('parar', {});                 // quien envia por partes (archivos) debe detenerse
     if (!this.conectado) return;
     const descartados = this.cola.length;
     for (const c of this.cola) c.resolver({ ok: false, error: 'error: cancelado por PARAR', lineas: [], comando: c.texto });

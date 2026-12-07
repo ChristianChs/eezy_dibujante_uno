@@ -17,6 +17,7 @@ web/                         interfaz web (Chrome): doble clic en web/abrir.bat
 herramientas/enviar.py       envía comandos/dibujos desde la PC y simula ("papel virtual")
 herramientas/fuente.py       fuente de letras (gen_fuente.py regenera fuente.h)
 test/verificar_firmware.py   prueba el firmware completo en PC con pasos reales
+test/verificar_web.py        comprueba que la web dibuja y calcula igual que el firmware (requiere Node.js)
 test/validar_kin.py          compara la cinemática C++ con eezy_kin.py
 ```
 
@@ -72,7 +73,15 @@ Cada comando responde `ok` o `error: ...`.
 
 ## Interfaz web (Chrome)
 
-Doble clic en `web/abrir.bat`: arranca `python -m http.server` y abre `http://localhost:8000` en Chrome. Pulsa **Conectar** y elige el puerto del Arduino (cierra antes el Monitor Serie del IDE: el puerto solo admite un programa). Tiene consola, botón PARAR (también la tecla Esc), botones para cada motor, pinza y velocidad. No funciona en Firefox ni abriendo `index.html` con doble clic.
+Doble clic en `web/abrir.bat`: arranca `python -m http.server` y abre `http://localhost:8000` en Chrome. Pulsa **Conectar** y elige el puerto del Arduino (cierra antes el Monitor Serie del IDE: el puerto solo admite un programa). Tiene:
+
+- consola, botón PARAR (también la tecla Esc), botones para cada motor, pinza y velocidad;
+- **vista del papel** desde arriba: zona alcanzable, hoja A6/A5/A4, la punta y lo que el Arduino cree que dibujó (negro; violeta en simulación). Rueda para el zoom, arrastrar para moverse, doble clic para volver a ver el papel;
+- **dibujos** `TEST`, `DEMO` y texto, con vista previa, comprobación de alcance, tiempo estimado y barra de progreso. La vista previa funciona sin conectar;
+- **archivos G-code**: se revisan antes de enviar y se mandan línea por línea, con pausa. Coordenadas en mm y Z desde el papel; el lápiz se sube y baja con Z. Se rechazan `M3`/`M5` (aquí mueven la pinza), `G92`, `M18`, `G91`, `G20` y arcos `G2`/`G3`. «Guardar .gcode» descarga cualquier dibujo como G-code;
+- **mover la punta** en X, Y, Z, subir y bajar el lápiz, o clic en el papel con «Clic para mover».
+
+No funciona en Firefox ni abriendo `index.html` con doble clic.
 
 ## Desde la PC
 
