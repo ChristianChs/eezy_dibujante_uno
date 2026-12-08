@@ -134,13 +134,15 @@ static bool onda(float x0, float x1, float y, float amp, float ciclos, int n) {
 static const char *argTexto;
 static bool trabajoTexto() { return textoCentrado(argTexto); }
 static bool trabajoDemo() {
-  return textoEn("HOLA", -21.0f, -4.0f, 2.4f) && circulo(0.0f, 22.0f, 7.0f, 36) &&
-         onda(-21.0f, 21.0f, -12.0f, 1.5f, 4.0f, 60);
+  // ~84 x 84 mm: HOLA de 24 mm, circulo de 28 mm y subrayado ondulado
+  return textoEn("HOLA", -39.6f, -23.0f, 4.8f) && circulo(0.0f, 29.0f, 14.0f, 72) &&
+         onda(-42.0f, 42.0f, -38.0f, 3.0f, 4.0f, 120);
 }
 static bool trabajoTest() {
-  if (!trazoInicio(-20, -20)) return false;
-  if (!(trazoA(20, -20) && trazoA(20, 20) && trazoA(-20, 20) && trazoA(-20, -20) && trazoFin())) return false;
-  return circulo(0, 0, 15, 72) && linea(-5, 0, 5, 0) && linea(0, -5, 0, 5);
+  // Cuadrado de 80 mm, circulo de 60 mm y cruz de 20 mm
+  if (!trazoInicio(-40, -40)) return false;
+  if (!(trazoA(40, -40) && trazoA(40, 40) && trazoA(-40, 40) && trazoA(-40, -40) && trazoFin())) return false;
+  return circulo(0, 0, 30, 72) && linea(-10, 0, 10, 0) && linea(0, -10, 0, 10);
 }
 
 // Valida y luego ejecuta. Al terminar vuelve al HOME de trabajo.
@@ -153,7 +155,14 @@ static bool ejecutar(bool (*trabajo)()) {
   return irHome();
 }
 
-bool texto(const char *s) { argTexto = s; return ejecutar(trabajoTexto); }
+bool texto(const char *s) {
+  if (strlen(s) > TXT_MAX_LETRAS) {
+    Serial.print(F("error: TXT admite como maximo ")); Serial.print(TXT_MAX_LETRAS); Serial.println(F(" caracteres"));
+    return false;
+  }
+  argTexto = s;
+  return ejecutar(trabajoTexto);
+}
 bool demo() { return ejecutar(trabajoDemo); }
 bool test() { return ejecutar(trabajoTest); }
 

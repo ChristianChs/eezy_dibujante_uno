@@ -51,8 +51,9 @@ const float V_JOG = 15.0f, V_JOG_ARRANQUE = 8.0f, ACEL_JOG = 60.0f;  // J0/J1/J2
 const float SEG_MM   = 1.0f;           // longitud de cada tramo interpolado
 const float HOME_X = 150.0f, HOME_Y = 0.0f;   // HOME de trabajo (a Z_ARRIBA)
 const float PAPEL_X = 150.0f, PAPEL_Y = 0.0f; // centro del papel
-const float ALTO_TEXTO = 12.0f;        // alto de letra del comando TXT
-const float ANCHO_MAX  = 90.0f;        // ancho maximo del texto (reduce la escala si no entra)
+const float ALTO_TEXTO = 25.0f;        // alto de letra del comando TXT
+const float ANCHO_MAX  = 110.0f;       // ancho maximo del texto (reduce la escala si no entra)
+const uint8_t TXT_MAX_LETRAS = 5;      // TXT admite como maximo 5 caracteres (25 mm de alto en un A5)
 const unsigned int PAUSA_BAJAR_MS = 300, PAUSA_SUBIR_MS = 100;
 
 // ======================= Pinza SG90 =======================

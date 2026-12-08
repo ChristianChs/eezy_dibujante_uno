@@ -37,7 +37,7 @@ static void ayuda() {
   Serial.println(F("  M111 S1 / S0   simulacion ON/OFF (no mueve motores, imprime P x y z)"));
   Serial.println(F("  M203 S<100-1000> tope de pasos/s    M204 S1 / S0  rampa ON/OFF"));
   Serial.println(F("  M154 S1 / S0   lineas \"@ q1 a f\" (grados) mientras se mueve"));
-  Serial.println(F("  TXT <texto>    escribir texto      DEMO  HOLA+circulo+onda   TEST  patron de calibracion"));
+  Serial.println(F("  TXT <texto>    max 5 letras        DEMO  HOLA+circulo+onda   TEST  patron de calibracion"));
   Serial.println(F("  !              abortar el trabajo en curso"));
 }
 

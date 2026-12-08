@@ -45,7 +45,7 @@ test/validar_kin.py          compara la cinemática C++ con eezy_kin.py
 2. Envía `G92`. **Sin `G92` el firmware no mueve los motores**: al encender, al presionar reset o al abrir el puerto (que reinicia el Uno) no sabe dónde está el brazo. Después de `M18` también hay que repetirlo. La simulación (`M111 S1`) funciona sin `G92`.
 3. Mete el lápiz en la pinza y envía `M3` para cerrarla. Con `M5` se abre. Al encender, el firmware no toca la pinza.
 4. Simula primero: `M111 S1` y luego `TEST`. Los motores no se mueven y el firmware imprime las posiciones `P x y z`.
-5. Dibuja de verdad: `M111 S0` y después `TEST`, `DEMO` o `TXT HOLA MUNDO`.
+5. Dibuja de verdad: `M111 S0` y después `TEST`, `DEMO` o `TXT HOLA`.
 6. Para abortar un dibujo, envía `!` (o Ctrl+C en `enviar.py`). El lápiz sube.
 
 | Comando | Qué hace |
@@ -63,9 +63,9 @@ test/validar_kin.py          compara la cinemática C++ con eezy_kin.py
 | `M204 S1` / `M204 S0` | Arranque y frenado gradual sí / no. |
 | `M154 S1` / `M154 S0` | Líneas `@ q1 a f` (grados) cada 100 ms durante el movimiento y al terminar cada comando. Lo usa la web. |
 | `!` | Aborta el comando en curso (responde `error: abortado`). Sin nada en curso no responde. |
-| `TXT <texto>` | Escribe el texto centrado, con letras de 12 mm, reduciéndolas si no cabe en 90 mm. Admite A–Z, 0–9 y `- + . : ! ? /`. |
-| `DEMO` | Dibuja HOLA, el círculo y la onda, igual que `trazos.demo()` de Webots. |
-| `TEST` | Dibuja un cuadrado de 40 mm, un círculo de 30 mm de diámetro y una cruz. Sirve para medir. |
+| `TXT <texto>` | Escribe hasta 5 caracteres centrados, con letras de 25 mm (unos 105 mm de ancho con 5 letras). Admite A–Z, 0–9 y `- + . : ! ? /`. |
+| `DEMO` | Dibuja HOLA (24 mm), un círculo de 28 mm y una onda: unos 84 × 84 mm. Es `trazos.demo()` de Webots al doble de tamaño. |
+| `TEST` | Dibuja un cuadrado de 80 mm, un círculo de 60 mm de diámetro y una cruz de 20 mm. Sirve para medir. |
 
 Cada comando responde `ok` o `error: ...`.
 - Antes de mover, el firmware revisa **todo** el recorrido contra el alcance, los límites articulares y la altura: la punta nunca baja de `Z0` (el papel), tampoco con `J0`–`J2`.

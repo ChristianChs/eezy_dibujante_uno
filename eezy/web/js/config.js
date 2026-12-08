@@ -9,8 +9,9 @@ export const V_BAJAR = 8.0;
 export const SEG_MM = 1.0;           // el firmware valida y mueve en tramos de 1 mm
 export const HOME_X = 150.0, HOME_Y = 0.0;
 export const PAPEL_X = 150.0, PAPEL_Y = 0.0;   // centro del papel
-export const ALTO_TEXTO = 12.0;
-export const ANCHO_MAX = 90.0;
+export const ALTO_TEXTO = 25.0;
+export const ANCHO_MAX = 110.0;
+export const TXT_MAX_LETRAS = 5;
 export const PAUSA_BAJAR_MS = 300, PAUSA_SUBIR_MS = 100;
 export const PINZA_ABIERTA_US = 1800, PINZA_CERRADA_US = 1000;
 

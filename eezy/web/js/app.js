@@ -304,6 +304,7 @@ function calcularPrevia() {
     if (tipoDibujo === 'TXT') {
       const texto = cmd.slice(4);
       if (!texto) { info.textContent = 'Escribe un texto.'; vista.setPrevia(null); actualizarBotonesTrabajo(); return; }
+      if (texto.length > C.TXT_MAX_LETRAS) { info.textContent = `Máximo ${C.TXT_MAX_LETRAS} caracteres (letras de ${C.ALTO_TEXTO} mm).`; previa = null; vista.setPrevia(null); actualizarBotonesTrabajo(); return; }
       const raros = [...new Set([...texto].filter((c) => c !== ' ' && !CARACTERES.includes(c)))];
       if (raros.length) { errs.hidden = false; errs.innerHTML = ''; errs.appendChild(Object.assign(document.createElement('li'), { textContent: `Sin dibujo para: ${raros.join(' ')} (se deja el hueco). Admite A–Z, 0–9 y ${CARACTERES.replace(/[A-Z0-9]/g, '').split('').join(' ')}` })); }
     }
