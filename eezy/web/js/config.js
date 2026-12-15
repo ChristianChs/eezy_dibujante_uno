@@ -1,5 +1,5 @@
 // config.js - Constantes de dibujo: copia de firmware/eezy_dibujante/config.h.
-// MANTENER IGUAL que config.h (test/verificar_web.py lo comprueba).
+// MANTENER IGUAL que config.h.
 
 export const Z_ABAJO = 0.5;          // punta sobre el papel
 export const Z_ARRIBA = 12.0;        // lapiz levantado
@@ -17,5 +17,5 @@ export const PINZA_ABIERTA_US = 1800, PINZA_CERRADA_US = 1000;
 
 // Limite de la linea de comandos del firmware (char linea[72] con el '\0')
 export const LARGO_MAX_LINEA = 71;
-// Lapiz "abajo" para pintar el trazo en la vista (mismo criterio que test/verificar_firmware.py)
+// Lapiz "abajo" para pintar el trazo en la vista
 export const Z_TRAZO = Z_ABAJO + 0.5;

@@ -1,5 +1,5 @@
 // vista.js - Vista 2D desde arriba: zona alcanzable, papel, vista previa, trazo dibujado y punta.
-// Orientacion igual que los PNG de test/: el robot abajo, X del mundo hacia arriba, -Y a la derecha.
+// Orientacion: el robot abajo, X del mundo hacia arriba, -Y a la derecha.
 import * as C from './config.js';
 import { alcanzable } from './kin.js';
 

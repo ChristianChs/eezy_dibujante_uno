@@ -1,5 +1,5 @@
 // eezy_kin.h - Cinematica del EEZYbotARM MK3 dibujante (mm, rad)
-// Port en C++ (float de 32 bits, igual que el double del Arduino Uno) de eezy_kin.py.
+// Port en C++ (float de 32 bits, igual que el double del Arduino Uno) de la cinematica del brazo.
 //
 // Marco 'torreta': origen en el eje de giro de la base, a la altura del asiento
 // de la torreta; x adelante, z arriba.
@@ -15,7 +15,7 @@
 
 namespace kin {
 
-// ---- Geometria (mismos valores que eezy_kin.py) ----
+// ---- Geometria ----
 const float S_X = 0.0f,  S_Z = 31.0f;    // eje del hombro
 const float L1  = 80.0f, L2  = 80.0f;    // brazo y antebrazo
 const float PEN_X = 62.0f, PEN_Z = -60.0f; // punta del lapiz respecto a H

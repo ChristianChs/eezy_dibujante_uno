@@ -1,4 +1,4 @@
-// Generado por herramientas/gen_fuente.py desde fuente.py. No editar a mano.
+// Fuente de trazos: letras, digitos y signos en una cuadricula de 3 x 5.
 #pragma once
 #include <Arduino.h>
 

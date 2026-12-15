@@ -119,7 +119,7 @@ function redondear(v) {
   return String(Math.round(v * 1000) / 1000);
 }
 
-// G-code de unos trazos (mundo), igual que herramientas/enviar.py trazos_a_gcode()
+// G-code de unos trazos (mundo)
 export function trazosAGcode(trazos) {
   const f = (v) => v.toFixed(2);
   const g = ['G0 Z' + f(C.Z_ARRIBA)];

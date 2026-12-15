@@ -126,7 +126,7 @@ export function primerPuntoFuera(movs) {
 }
 
 // Longitud total (mm) y tiempo aproximado (s). FACTOR_TIEMPO cubre rampas y tope de pasos/s: calibrado con
-// verificar_firmware.py (TEST 47 s, DEMO 60 s, TXT 70 y 162 s frente a 44, 56, 67 y 157 s sin el factor).
+// la simulacion del firmware (TEST 47 s, DEMO 60 s, TXT 70 y 162 s frente a 44, 56, 67 y 157 s sin el factor).
 const FACTOR_TIEMPO = 1.06;
 export function resumen(movs) {
   let largo = 0, dibujo = 0, t = 0;
