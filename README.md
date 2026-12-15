@@ -4,6 +4,8 @@ Brazo robótico EEZYbotARM MK3 que dibuja y escribe sobre papel, controlado por 
 
 El lápiz se sube y se baja moviendo la punta en Z por cinemática inversa, sin un motor adicional.
 
+El [póster del proyecto](docs/poster.pdf) resume el modelado, el análisis dinámico, la implementación y los resultados.
+
 ## Contenido
 
 - [Estructura del repositorio](#estructura-del-repositorio)
@@ -26,6 +28,7 @@ eezy/
 │   ├── fuente.h                definición de las letras
 │   └── comandos.*              intérprete de comandos por puerto serie
 └── web/                        interfaz web (se abre con abrir.bat)
+docs/poster.pdf                 póster del proyecto
 stl/                            piezas del brazo para impresión 3D
 ```
 
