@@ -1,5 +1,5 @@
 // config.h - Todo lo que se calibra con el brazo fisico esta aqui.
-// Valores marcados [CALIBRAR] son provisionales: el brazo aun no existe fisicamente.
+// Valores marcados [CALIBRAR] son provisionales hasta validarlos con el brazo fisico.
 #pragma once
 #include <Arduino.h>
 

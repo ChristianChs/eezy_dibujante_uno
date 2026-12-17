@@ -4,7 +4,7 @@
   El lapiz se sube y baja moviendo Z por cinematica inversa (opcion A).
 
   Monitor Serie: 115200 baudios, "Nueva linea". Escribe ? para ver los comandos.
-  Interfaz web: eezy/web (Chrome).
+  Interfaz web: carpeta web/ (Chrome).
   Primer uso:
     1) Coloca el brazo a mano en la postura de referencia (config.h: base al centro,
        brazo vertical, antebrazo horizontal) y envia G92. Sin G92 no se mueve
