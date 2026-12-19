@@ -29,7 +29,7 @@ El brazo tiene tres motores (base, hombro y codo) y un servo que sujeta el lápi
 | [`web/`](web/) | Interfaz web |
 | [`firmware/`](firmware/eezy_dibujante/) | Programa del Arduino Uno |
 | [`docs/`](docs/) | [Instructivo de ensamblaje](docs/instructivo_ensamblaje.pdf), [póster del proyecto](docs/poster.pdf) e imágenes |
-| [`video/`](video/) | Video de demostración *(pendiente de adjuntar)* |
+| [`video/`](video/) | [Video de demostración](video/demostracion.mp4) |
 
 ## Materiales
 
