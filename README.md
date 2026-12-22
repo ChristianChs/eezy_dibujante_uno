@@ -1,5 +1,12 @@
 # EEZYbotARM MK3 dibujante
 
+## Integrantes
+- Christian Alvaro Choque Surco 2022-119005
+- Diego Alonso Condori Llanos        2022-119029
+- Cesar Alberto Huayta  Callisaya  2022-119032
+- Jean Carlos Cusi Murillo​2022-119006
+- Luciana Nikole Huertas Condori   2022-119020
+
 Brazo robótico impreso en 3D que dibuja y escribe sobre papel, controlado por un Arduino Uno. Este repositorio reúne las piezas, el firmware y una interfaz web para manejarlo desde Chrome.
 
 <p align="center">
